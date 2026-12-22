@@ -23,7 +23,11 @@
     $stmt->bind_param("isss", $userId, $login, $ip, $event);
     $stmt->execute();
     $stmt->close();
-}
+
+    $line = date("Y-m-d H:i:s") . " | IP: $ip | user_id: $userId | login: $login | $event\n";
+    file_put_contents(__DIR__ . "/../log.txt", $line, FILE_APPEND);
+    }
+
 
 // ПР7: обновляем время последней активности авторизованного пользователя
 if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['user'])) {

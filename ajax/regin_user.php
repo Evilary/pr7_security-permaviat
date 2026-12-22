@@ -19,8 +19,8 @@
         $id = $user_new[0];
 
         if($id != -1) {
-            $_SESSION['user'] = $id; // запоминаем пользователя
-            $_SESSION['login'] = $login; // ПР7: логин для журнала
+            $_SESSION['user'] = $id; 
+            $_SESSION['login'] = $login; 
 
             // ПР7: логируем регистрацию
             logEvent($mysqli, $id, $login, "Пользователь с логином: $login зарегистрировался");

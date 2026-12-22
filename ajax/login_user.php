@@ -14,7 +14,7 @@
     }
 
     if($id != -1) {
-		// ПР7: продолжительность последней сессии (читаем старое last_seen)
+		
 		$q_seen = $mysqli->query("SELECT `last_seen` FROM `users` WHERE `id` = $id");
 		$row_seen = $q_seen->fetch_row();
 		$last_session = 0;
