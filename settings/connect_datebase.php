@@ -24,4 +24,12 @@
     $stmt->execute();
     $stmt->close();
 }
+
+// ПР7: обновляем время последней активности авторизованного пользователя
+if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['user'])) {
+    $uid_seen = intval($_SESSION['user']);
+    if ($uid_seen > 0) {
+        $mysqli->query("UPDATE `users` SET `last_seen` = NOW() WHERE `id` = $uid_seen");
+    }
+}
 ?>

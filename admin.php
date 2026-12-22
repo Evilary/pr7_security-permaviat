@@ -62,6 +62,35 @@
                     ?>
                 </table>
 
+				<h2>Статус пользователей</h2>
+				<table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse;">
+					<tr>
+						<th>ID</th>
+						<th>Логин</th>
+						<th>Статус</th>
+					</tr>
+					<?php
+					$users_q = $mysqli->query("SELECT `id`, `login`, `last_seen` FROM `users` ORDER BY `id` ASC");
+					while ($u = $users_q->fetch_row()) {
+						$status = "Нет данных";
+						if (!empty($u[2])) {
+							$diff = time() - strtotime($u[2]);
+							if ($diff < 300) {
+								$status = "Онлайн";
+							} else {
+								$mins = floor($diff / 60);
+								$status = "Был в сети $mins мин назад";
+							}
+						}
+						echo "<tr>";
+						echo "<td>".$u[0]."</td>";
+						echo "<td>".htmlspecialchars($u[1])."</td>";
+						echo "<td>".$status."</td>";
+						echo "</tr>";
+					}
+					?>
+				</table>
+
                 <div class="footer">
                     © КГАПОУ "Авиатехникум", 2020
                     <a href=#>Конфиденциальность</a>
