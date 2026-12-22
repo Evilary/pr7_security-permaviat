@@ -16,4 +16,12 @@
 	setcookie("IP", $user_ip);
 
 	setcookie("Datetime", date("Y-m-d H:i:s"));
+
+    function logEvent($mysqli, $userId, $login, $event) {
+    $ip = getClientIP();
+    $stmt = $mysqli->prepare("INSERT INTO `event_log` (`user_id`, `login`, `ip`, `event`) VALUES (?, ?, ?, ?)");
+    $stmt->bind_param("isss", $userId, $login, $ip, $event);
+    $stmt->execute();
+    $stmt->close();
+}
 ?>
