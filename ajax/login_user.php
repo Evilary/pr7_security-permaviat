@@ -14,20 +14,14 @@
     }
 
     if($id != -1) {
-		
-		$q_seen = $mysqli->query("SELECT `last_seen` FROM `users` WHERE `id` = $id");
+		$q_seen = $mysqli->query("SELECT `last_session_duration` FROM `users` WHERE `id` = $id");
 		$row_seen = $q_seen->fetch_row();
-		$last_session = 0;
-		if ($row_seen && !empty($row_seen[0])) {
-			$last_session = time() - strtotime($row_seen[0]);
-			if ($last_session < 0) $last_session = 0;
-		}
-		$_SESSION['last_session'] = $last_session; // секунды
+		$_SESSION['last_session'] = ($row_seen && $row_seen[0] !== null) ? intval($row_seen[0]) : 0;
+		$_SESSION['login_time'] = time();
 
 		$_SESSION['user'] = $id;
-		$_SESSION['login'] = $login; // ПР7: логин для журнала
+		$_SESSION['login'] = $login;
 
-		// ПР7: логируем авторизацию
 		logEvent($mysqli, $id, $login, "Пользователь с логином: $login авторизовался");
 	}
     echo md5(md5($id));

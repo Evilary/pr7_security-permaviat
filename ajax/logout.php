@@ -9,5 +9,13 @@
         logEvent($mysqli, $uid, $login, "Пользователь с логином: $login вышел из профиля");
     }
 
+	$mysqli->query("UPDATE `users` SET `last_logout` = NOW() WHERE `id` = ".intval($uid));
+
+	if (!empty($_SESSION['login_time']) && $uid !== null) {
+		$dur = time() - intval($_SESSION['login_time']);
+		if ($dur < 0) $dur = 0;
+		$mysqli->query("UPDATE `users` SET `last_session_duration` = $dur WHERE `id` = ".intval($uid));
+	}
+
     session_destroy();
 ?>

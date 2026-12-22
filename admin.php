@@ -75,7 +75,7 @@
 						$status = "Нет данных";
 						if (!empty($u[2])) {
 							$diff = time() - strtotime($u[2]);
-							if ($diff < 300) {
+							if ($diff < 5) {
 								$status = "Онлайн";
 							} else {
 								$mins = floor($diff / 60);
